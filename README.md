@@ -15,7 +15,7 @@
 
 <h3 align="center">
   <img src="https://emoji.discord.st/emojis/768b108d-274f-4f44-a634-8477b16efce7.gif" width="25">
-  &nbsp; WELCOME TO NOOBCORE TEAM &nbsp;
+  &nbsp; WELCOME TO MINI DEV TEAM &nbsp;
   <img src="https://emoji.discord.st/emojis/768b108d-274f-4f44-a634-8477b16efce7.gif" width="25">
 </h3>
 
@@ -25,10 +25,10 @@
 # 🗂️ Folder Layout
 
 ```bash
-NoobCore-v3-Bot/
+Mini dev-v3-Bot/
 │
 ├── index.js
-├── NoobCore.js
+├── Mini dev.js
 ├── config.json
 ├── configCommands.json
 │
@@ -59,8 +59,8 @@ NoobCore-v3-Bot/
 
 | 📂 File / Folder | 📝 Description | ⚙️ Role |
 |------------------|----------------|---------|
-| `index.js` | 🚀 Entry point | Spawns `NoobCore.js` & handles AutoGit loop |
-| `NoobCore.js` | 🧠 Main engine | Loads config, DB, commands & events |
+| `index.js` | 🚀 Entry point | Spawns `Mini dev.js` & handles AutoGit loop |
+| `Mini dev.js` | 🧠 Main engine | Loads config, DB, commands & events |
 | `config.json` | ⚙️ Main config | FB account, dashboard, DB, language |
 | `configCommands.json` | 🎛️ Command config | Control each command |
 | `ncstate.json` | 🍪 Primary AppState | Main Facebook session |
@@ -76,7 +76,7 @@ NoobCore-v3-Bot/
 
 # 🛠️ Command Structure
 
-NoobCore uses a modular command system. Each command file should export an object with the following structure:
+Mini dev uses a modular command system. Each command file should export an object with the following structure:
 
 ```javascript
 module.exports = {
@@ -92,7 +92,7 @@ module.exports = {
       en: "Show bot information"
     },
     description: {
-      en: "Display detailed information about NoobCore Bot"
+      en: "Display detailed information about Mini dev Bot"
     },
     category: "utility",
     guide: {
@@ -104,12 +104,12 @@ module.exports = {
     en: {
       infoMessage:
 `╔════════════════════╗
-   🤖 NOOBCORE BOT INFO
+   🤖 MINI DEV BOT INFO
 ╚════════════════════╝
 
-📌 Bot Name: NoobCore-v3
+📌 Bot Name: Mini dev-v3
 ⚡ Version: 3.0
-👨‍💻 Developer: NoobCore Team
+👨‍💻 Developer: Mini dev Team
 🌐 Platform: Facebook Messenger
 🧠 System: Modular Command + Event Driven
 🔄 Multi AppState: Enabled
@@ -254,8 +254,8 @@ Edit `config.json`
 # 🚀 Installation Guide
 
 ```bash
-git clone https://github.com/yourusername/NoobCore-v3-Bot.git
-cd NoobCore-v3-Bot
+git clone https://github.com/yourusername/Mini dev-v3-Bot.git
+cd Mini dev-v3-Bot
 npm install
 ```
 
@@ -293,5 +293,5 @@ This project is licensed under the MIT License.
 ---
 
 <h3 align="center">
-  💻 Developed with ❤️ by NoobCore
+  💻 Developed with ❤️ by Mini dev
 </h3>

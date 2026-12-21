@@ -14,9 +14,13 @@ async function autoPushGit({
   uploadQueue
 }) {
   if (!token) throw new Error("GitHub token required");
+  if (!owner) throw new Error("GitHub owner required");
+  if (!repo) throw new Error("GitHub repository required");
+  if (!/^[A-Za-z0-9._-]+$/.test(branch)) throw new Error("Invalid GitHub branch name");
 
   const api = axios.create({
     baseURL: "https://api.github.com",
+    timeout: 30000,
     headers: {
       Authorization: `token ${token}`,
       "User-Agent": "auto-push-bot"
@@ -61,6 +65,21 @@ async function autoPushGit({
   // ================= gitignore =================
 
   const ig = ignore();
+  ig.add([
+    ".git/",
+    ".git/**",
+    "node_modules/",
+    "node_modules/**",
+    ".env",
+    ".env.*",
+    "config.dev.json",
+    "ncstate*.json",
+    "*.sqlite",
+    "core/database/data/**",
+    "backups/",
+    "backups/**",
+    "*.log"
+  ]);
   const gitignorePath = path.join(rootDir, ".gitignore");
   if (fs.existsSync(gitignorePath)) {
     ig.add(fs.readFileSync(gitignorePath, "utf8"));

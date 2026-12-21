@@ -152,7 +152,11 @@ const watchAndReloadConfig = (dir, type, prop, logName) => {
                                                 return;
                                         }
                                         if (lastModified === fs.statSync(dir).mtimeMs) return;
-                                        global.noobCore[prop] = JSON.parse(fs.readFileSync(dir, 'utf-8'));
+                                        const reloaded = JSON.parse(fs.readFileSync(dir, 'utf-8'));
+                                        global.noobCore[prop] = reloaded;
+                                        if (prop === "config") {
+                                                global.noobCore.ncsetting = reloaded;
+                                        }
                                         log.success(logName, `Reloaded ${dir.replace(process.cwd(), "")}`);
                                 }
                                 catch (err) {
@@ -177,16 +181,23 @@ global.noobCore.envEvents = global.noobCore.configCommands.envEvents;
 const getText = global.utils.getText;
 
 (async () => {
-        const { data: { version } } = await axios.get("https://raw.githubusercontent.com/ntkhang03/Goat-Bot-V2/main/package.json");
-        const currentVersion = require("./package.json").version;
-        if (compareVersion(version, currentVersion) === 1)
-                utils.log.master("NEW VERSION", getText(
-                        "NoobCore",
-                        "newVersionDetected",
-                        colors.gray(currentVersion),
-                        colors.hex("#eb6a07", version),
-                        colors.hex("#eb6a07", "node update")
-                ));
+        try {
+                const { data: { version } } = await axios.get(
+                        "https://raw.githubusercontent.com/ntkhang03/Goat-Bot-V2/main/package.json",
+                        { timeout: 5000 }
+                );
+                const currentVersion = require("./package.json").version;
+                if (compareVersion(version, currentVersion) === 1)
+                        utils.log.master("NEW VERSION", getText(
+                                "NoobCore",
+                                "newVersionDetected",
+                                colors.gray(currentVersion),
+                                colors.hex("#eb6a07", version),
+                                colors.hex("#eb6a07", "node update")
+                        ));
+        } catch (err) {
+                log.warn("UPDATE CHECK", "Could not check for updates");
+        }
 
         const parentIdGoogleDrive = "";
         utils.drive.parentID = parentIdGoogleDrive;

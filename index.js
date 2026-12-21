@@ -21,11 +21,11 @@ async function runAutoPush() {
 
   try {
     await autoPushToGitHub({
-      token: config.autogit.GITHUB_TOKEN,
-      owner: config.autogit.owner,
-      repo: config.autogit.repo,
-      branch: config.autogit.branch || "main",
-      rootDir: ".",
+      token: process.env.GITHUB_TOKEN || config.autogit.GITHUB_TOKEN,
+      owner: process.env.GITHUB_OWNER || config.autogit.owner,
+      repo: process.env.GITHUB_REPO || config.autogit.repo,
+      branch: process.env.GITHUB_BRANCH || config.autogit.branch || "main",
+      rootDir: __dirname,
       fileState,
       uploadQueue
     });
@@ -44,7 +44,8 @@ function startAutoPushLoop() {
 
   if (autoPushInterval) return;
 
-  const INTERVAL = (config.autogit.interval || 60) * 1000;
+  const intervalSeconds = Number(config.autogit.interval) || 60;
+  const INTERVAL = Math.max(10, intervalSeconds) * 1000;
 
   runAutoPush();
 
@@ -56,10 +57,9 @@ function startAutoPushLoop() {
 }
 
 function startProject() {
-  const child = spawn("node", ["NoobCore.js"], {
+  const child = spawn(process.execPath, ["NoobCore.js"], {
     cwd: __dirname,
-    stdio: "inherit",
-    shell: true
+    stdio: "inherit"
   });
 
   child.on("close", (code) => {

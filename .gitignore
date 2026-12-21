@@ -65,6 +65,15 @@ scripts/cmds/assets/guide/
 .env.*
 !.env.example
 
+# Account and credential data
+config.dev.json
+ncstate*.json
+*.sqlite
+core/database/data/
+
+# Deployment backups
+backups/
+
 # ======================
 # OS junk
 .DS_Store

@@ -14,7 +14,7 @@
   "checkApproval": true,
   "language": "en",
   "notesLanguage": "change to your language with ISO 639-1 code, available languages: vi (Vietnamese), en (English)",
-  "nickNameBot": "💻ɴᴏᴏʙ ᴄᴏʀᴇ⚡",
+  "nickNameBot": "Mini bot ",
   "prefix": "-",
   "allowAdminNoPrefix": true,
   "adminOnly": {
@@ -41,13 +41,13 @@
     "notes": "github bot running use false..... [ render, vercel, railway, cyclic heruku, koyeb ] bot running use true...interval is 60 = 1minute auto GitHub push"
   },
   "logsbot": [
-    "2177252409470039"
+    "2311426919273668"
   ],
   "adminBot": [
-    "100077764623961"
+    "161593963982581"
   ],
   "creator": [
-    "61565898444113"
+    "61593963982581"
   ],
   "reactBy": {
     "delete": ["😡", "🤬", "😾", "😠"],
@@ -56,14 +56,14 @@
   "whiteListMode": {
     "enable": false,
     "whiteListIds": [
-      ""
+      "61593963982581"
     ],
     "notes": "if you enable this feature, only the ids in the whiteListIds list can use the bot"
   },
   "whiteListModeThread": {
     "enable": false,
     "whiteListThreadIds": [
-      ""
+      "2311426919273668"
     ],
     "notes": "if you enable this feature, only the thread in the whiteListThreadIds list can use the bot",
     "how_it_work": "if you enable both whiteListMode and whiteListModeThread, the system will check if the user is in whiteListIds, then check if the thread is in whiteListThreadIds, if one of the conditions is true, the user can use the bot"

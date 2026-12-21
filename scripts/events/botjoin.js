@@ -3,10 +3,10 @@ const fs = require("fs-extra");
 const path = require("path");
 
 const ownerInfo = {
-  name: "NoobCore",
-  facebook: "https://facebook.com/NoobCore",
-  telegram: "@noobcore404",
-  supportGroup: "https://m.me/noobcore404"
+  name: "Mini bot",
+  facebook: "https://www.facebook.com/profile.php?id=61591108301616",
+  telegram: "t.me/Kyo_soma225",
+  supportGroup: "https://m.me/j/AbbUPJaijRi9tLUk/?send_source=gc%3Acopy_invite_link_t"
 };
 
 module.exports = {

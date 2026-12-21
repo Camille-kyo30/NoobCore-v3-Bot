@@ -4,6 +4,10 @@ const axios = require("axios");
 const crypto = require("crypto");
 const ignore = require("ignore");
 
+const commandFileState = new Map();
+const commandUploadQueue = new Map();
+let commandPushRunning = false;
+
 async function autoPushGit({
   token,
   owner,
@@ -53,18 +57,17 @@ async function autoPushGit({
 
   async function fastForwardIfBehind(remoteHead) {
     const localHead = global.__AUTO_GIT_HEAD__;
-    if (!localHead) return;
-
-    if (localHead !== remoteHead) {
-      console.log("⬇️ Remote ahead — resyncing...");
-      fileState.clear();
-      uploadQueue.clear();
-    }
+    if (localHead && localHead !== remoteHead)
+      console.log("⬇️ Remote branch advanced — applying local changes on latest commit...");
   }
 
   // ================= gitignore =================
 
   const ig = ignore();
+  const gitignorePath = path.join(rootDir, ".gitignore");
+  if (fs.existsSync(gitignorePath)) {
+    ig.add(fs.readFileSync(gitignorePath, "utf8"));
+  }
   ig.add([
     ".git/",
     ".git/**",
@@ -72,6 +75,8 @@ async function autoPushGit({
     "node_modules/**",
     ".env",
     ".env.*",
+    "!.env.example",
+    "config.json",
     "config.dev.json",
     "ncstate*.json",
     "*.sqlite",
@@ -80,10 +85,6 @@ async function autoPushGit({
     "backups/**",
     "*.log"
   ]);
-  const gitignorePath = path.join(rootDir, ".gitignore");
-  if (fs.existsSync(gitignorePath)) {
-    ig.add(fs.readFileSync(gitignorePath, "utf8"));
-  }
 
   // ================= scan files =================
 
@@ -150,7 +151,7 @@ async function autoPushGit({
 
   if (uploadQueue.size === 0) {
     console.log("😴 No changes");
-    return;
+    return { changed: false };
   }
 
   // =====================================================
@@ -240,6 +241,32 @@ async function autoPushGit({
   }
 
   console.log(`🎉 Commit pushed → ${message}`);
+  return { changed: true, message };
 }
+
+autoPushGit.pushConfiguredRepository = async function ({
+  token,
+  owner,
+  repo,
+  branch = "main",
+  rootDir = __dirname
+}) {
+  if (commandPushRunning) throw new Error("A GitHub push is already running");
+
+  commandPushRunning = true;
+  try {
+    return await autoPushGit({
+      token,
+      owner,
+      repo,
+      branch,
+      rootDir,
+      fileState: commandFileState,
+      uploadQueue: commandUploadQueue
+    });
+  } finally {
+    commandPushRunning = false;
+  }
+};
 
 module.exports = autoPushGit;

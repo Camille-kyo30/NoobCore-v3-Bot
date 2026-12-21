@@ -1,4 +1,6 @@
-<img src="https://i.ibb.co/dwvz40vP/21fddd8680b9.gif" alt="banner">
+<p align="center">
+  <img src="https://i.ibb.co/dwvz40vP/21fddd8680b9.gif" alt="banner" width="800">
+</p>
 
 <h1 align="center">
   <img src="https://i.ibb.co/1G0K23jj/saimx69x-7ee55e.jpg" width="25px">

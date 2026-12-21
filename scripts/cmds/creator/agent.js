@@ -35,7 +35,7 @@ module.exports = {
   config: {
     name: "agent",
     version: "1.0",
-    author: "NoobCore Team",
+    author: "Camille uchiha",
     countDown: 30,
     role: 3,
     description: {

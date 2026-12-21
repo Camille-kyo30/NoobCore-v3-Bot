@@ -10,7 +10,6 @@
 	"type": "commonjs",
 	"dependencies": {
 		"@distube/ytdl-core": "^4.13.3",
-		"@dongdev/fca-unofficial": "^3.0.25",
 		"axios": "^1.4.0",
 		"bcrypt": "^5.0.1",
 		"boxen": "^8.0.1",

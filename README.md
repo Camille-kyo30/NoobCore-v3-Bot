@@ -267,6 +267,12 @@ npm install
 node index.js
 ```
 
+## Deploy on Render
+
+Create a **Web Service** with `npm install` as the build command and `npm start` as the start command. Enable `dashBoard` in `config.json`. The dashboard listens on Render's `PORT` and exposes `/healthz`.
+
+Store the Facebook appstate as a Render Secret File at `/etc/secrets/ncstate.json`, then set `NCSTATE_PATH` to `/etc/secrets/ncstate.json`. The file must contain a valid, current appstate JSON array. Do not commit appstate files or share their contents. If login still fails with `ENOTFOUND fca.neokex.xyz`, that is a separate DNS/dependency issue, not a Render port setting.
+
 ---
 
 # 🔐 AppState Setup

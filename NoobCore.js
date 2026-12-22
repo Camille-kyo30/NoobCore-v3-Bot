@@ -181,6 +181,15 @@ global.noobCore.envEvents = global.noobCore.configCommands.envEvents;
 const getText = global.utils.getText;
 
 (async () => {
+        if (config.dashBoard?.enable) {
+                try {
+                        await require("./public/app.js")(null, { skipDatabase: true });
+                } catch (err) {
+                        log.err("DASHBOARD", "Failed to start dashboard", err);
+                        throw err;
+                }
+        }
+
         try {
                 const { data: { version } } = await axios.get(
                         "https://raw.githubusercontent.com/ntkhang03/Goat-Bot-V2/main/package.json",

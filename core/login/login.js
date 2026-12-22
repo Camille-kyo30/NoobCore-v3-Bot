@@ -612,17 +612,28 @@ function stopListening(keyListen) {
 //              callbackListenTime[keyListen] = () => { };
 // }
 
-const APP_STATES = ["ncstate.json", "ncstate2.json", "ncstate3.json"];
+const APP_STATES = [
+        process.env.NCSTATE_PATH,
+        "ncstate.json",
+        "ncstate2.json",
+        "ncstate3.json"
+].filter(Boolean);
 let currentStateIndex = 0;
 
 async function startBot(loginWithEmail) {
         if (currentStateIndex >= APP_STATES.length) {
                 log.err("LOGIN", "❌ All APP_STATES are invalid or blocked.");
-                process.exit(0);
+                if (global.noobCore.ncsetting.dashBoard?.enable) {
+                        log.err("LOGIN", "The dashboard remains online, but the bot is not connected.");
+                        return;
+                }
+                process.exit(1);
         }
 
         const currentStateFile = APP_STATES[currentStateIndex];
-        const statePath = path.join(process.cwd(), currentStateFile);
+        const statePath = path.isAbsolute(currentStateFile)
+                ? currentStateFile
+                : path.join(process.cwd(), currentStateFile);
 
         if (!fs.existsSync(statePath)) {
                 log.warn("LOGIN", `⚠️ ${currentStateFile} not found, switching...`);

@@ -13,6 +13,10 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
+app.get("/healthz", (req, res) => {
+  res.json({ status: "ok" });
+});
+
 app.get('/api/stats', (req, res) => {
     const uptimeSeconds = Math.floor(process.uptime());
     const days = Math.floor(uptimeSeconds / 86400);
@@ -27,13 +31,31 @@ app.get('/api/stats', (req, res) => {
     });
 });
 
-module.exports = async (api) => {
-  if (!api) {
+module.exports = async (api, { skipDatabase = false } = {}) => {
+  if (!api && !skipDatabase) {
     await require("./connectDB.js")();
   }
 
-  const PORT = global.noobCore.ncsetting.port || 5000;
-  server.listen(PORT, () => {
-    console.log(`Server is listening on port ${PORT}`);
+  if (server.listening) return;
+
+  const port = Number(process.env.PORT || global.noobCore.ncsetting.port || 5000);
+  if (!Number.isInteger(port) || port < 0 || port > 65535) {
+    throw new Error(`Invalid dashboard port: ${port}`);
+  }
+
+  await new Promise((resolve, reject) => {
+    const onListening = () => {
+      server.removeListener("error", onError);
+      console.log(`Server is listening on port ${port}`);
+      resolve();
+    };
+    const onError = (error) => {
+      server.removeListener("listening", onListening);
+      reject(error);
+    };
+
+    server.once("listening", onListening);
+    server.once("error", onError);
+    server.listen(port);
   });
 };
